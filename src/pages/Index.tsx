@@ -2,6 +2,7 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
 import Rooms from "@/components/Rooms";
+import Gallery from "@/components/Gallery";
 import Dining from "@/components/Dining";
 import Location from "@/components/Location";
 import Testimonials from "@/components/Testimonials";
@@ -16,6 +17,7 @@ const Index = () => (
     <Hero />
     <About />
     <Rooms />
+    <Gallery />
     <Dining />
     <Location />
     <Testimonials />

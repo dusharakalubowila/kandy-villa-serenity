@@ -14,8 +14,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        heading: ['"Playfair Display"', 'serif'],
-        body: ['"Lato"', 'sans-serif'],
+        heading: ['"Cormorant Garamond"', 'serif'],
+        body: ['"Raleway"', 'sans-serif'],
       },
       colors: {
         border: "hsl(var(--border))",

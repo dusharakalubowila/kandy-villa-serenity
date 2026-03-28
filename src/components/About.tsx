@@ -1,7 +1,7 @@
 import SectionReveal from "./SectionReveal";
 import gardenImg from "@/assets/garden-view.jpg";
 import villaImg from "@/assets/about-villa.jpg";
-import roomImg from "@/assets/room-deluxe.jpg";
+import verandaImg from "@/assets/about-veranda.jpg";
 
 const About = () => (
   <section id="about" className="section-padding bg-background">
@@ -36,8 +36,8 @@ const About = () => (
             loading="lazy"
           />
           <img
-            src={roomImg}
-            alt="Elegant room interior"
+            src={verandaImg}
+            alt="Villa veranda with colonial columns"
             className="rounded-md aspect-square object-cover card-shadow"
             loading="lazy"
           />

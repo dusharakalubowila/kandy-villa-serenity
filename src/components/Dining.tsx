@@ -28,7 +28,7 @@ const Dining = () => (
               Open Full Day
             </p>
             <p className="font-body text-base text-foreground/80 leading-relaxed">
-              EAT & DRINK | Fresh Foods | Indulge in exceptional local cuisine prepared with the freshest ingredients from our garden and local suppliers.
+              Indulge in exceptional local cuisine prepared with the freshest ingredients from our garden and local suppliers. From hearty Sri Lankan breakfasts to candlelit dinners, every meal is an experience.
             </p>
           </div>
           <div className="mt-10">

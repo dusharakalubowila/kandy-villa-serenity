@@ -20,14 +20,14 @@ const Hero = () => (
       transition={{ duration: 0.8, ease: [0.25, 0.1, 0.25, 1] }}
       className="relative z-10 text-center px-6 max-w-3xl"
     >
-      <h1 className="font-heading text-4xl md:text-6xl lg:text-7xl font-bold text-[#FDFDFB] tracking-[-0.02em] text-balance leading-tight">
+      <h1 className="font-heading text-5xl md:text-7xl lg:text-8xl font-semibold text-[#FDFDFB] tracking-wide text-balance leading-tight">
         Where Elegance Meets Tranquility
       </h1>
       <p className="mt-6 font-body text-lg md:text-xl text-[#FDFDFB]/85 leading-relaxed text-pretty max-w-xl mx-auto">
         Experience tranquility and luxury in the heart of Kandy. Choose Your Sanctuary.
       </p>
       <a
-        href="https://www.booking.com"
+        href="https://www.booking.com/hotel/lk/kandy-villa-kandy4.en-gb.html?aid=311984&label=kandy-villa-kandy4-z9QQ0JaSfAkLlOWqMcf00QS782339795906%3Apl%3Ata%3Ap1%3Ap2%3Aac%3Aap%3Aneg%3Afi%3Atikwd-3652625671%3Alp9069783%3Ali%3Adec%3Adm%3Appccp%3DUmFuZG9tSVYkc2RlIyh9YbSsBl3MCvHsD8UKUHIRFxY&sid=1638d1b74a2054a9b635e375e5846c18&dest_id=-2222251&dest_type=city&dist=0&group_adults=1&group_children=0&hapos=1&hpos=1&no_rooms=1&req_adults=1&req_children=0&room1=A&sb_price_type=total&sr_order=popularity&srepoch=1774718625&srpvid=4c457a4ddbbd0b6d&type=total&ucfs=1&"
         target="_blank"
         rel="noopener noreferrer"
         className="inline-block mt-10 bg-accent text-accent-foreground px-8 py-4 rounded-lg font-body text-lg font-bold gold-glow hover:brightness-110 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200"
