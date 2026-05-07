@@ -1,5 +1,6 @@
 import { Wifi, Wind, ChefHat, Sparkles, HeadphonesIcon, Home } from "lucide-react";
 import SectionReveal from "./SectionReveal";
+import SectionHeader from "./SectionHeader";
 import diningImg from "@/assets/dining.jpg";
 
 const amenities = [
@@ -14,45 +15,47 @@ const amenities = [
 const Dining = () => (
   <section id="dining" className="section-padding bg-background">
     <div className="max-w-7xl mx-auto">
-      <SectionReveal>
-        <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl font-bold text-primary text-center text-balance">
-          Indulge & Unwind
-        </h2>
-      </SectionReveal>
+      <SectionHeader eyebrow="Dining & Amenities" title="Indulge & Unwind" />
 
-      <div className="mt-14 grid lg:grid-cols-2 gap-12 items-center">
+      <div className="mt-20 grid lg:grid-cols-2 gap-14 lg:gap-20 items-center">
         <SectionReveal>
-          <div className="space-y-4">
-            <h3 className="font-heading text-2xl font-bold text-foreground">Garden Restaurant</h3>
-            <p className="font-body text-xs uppercase tracking-widest text-accent font-bold">
-              Open Full Day
-            </p>
-            <p className="font-body text-base text-foreground/80 leading-relaxed">
-              Indulge in exceptional local cuisine prepared with the freshest ingredients from our garden and local suppliers. From hearty Sri Lankan breakfasts to candlelit dinners, every meal is an experience.
-            </p>
-          </div>
-          <div className="mt-10">
-            <h4 className="font-body text-sm font-bold text-muted-foreground uppercase tracking-widest mb-4">
-              Amenities
-            </h4>
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
-              {amenities.map((a) => (
-                <div key={a.label} className="flex items-center gap-3 font-body text-sm text-foreground/80">
-                  <a.icon size={18} className="text-accent shrink-0" />
-                  {a.label}
-                </div>
-              ))}
+          <div className="relative">
+            <img
+              src={diningImg}
+              alt="Garden restaurant with fresh cuisine"
+              className="rounded-md aspect-[4/5] object-cover w-full card-shadow"
+              loading="lazy"
+            />
+            <div className="absolute -bottom-6 -right-6 hidden md:block bg-accent text-accent-foreground p-6 rounded-md max-w-[200px]">
+              <p className="font-heading text-3xl font-light italic leading-tight">Open</p>
+              <p className="font-body text-[0.7rem] uppercase tracking-[0.22em] mt-1">All Day</p>
             </div>
           </div>
         </SectionReveal>
 
         <SectionReveal>
-          <img
-            src={diningImg}
-            alt="Garden restaurant with fresh cuisine"
-            className="rounded-lg aspect-[4/3] object-cover card-shadow w-full"
-            loading="lazy"
-          />
+          <p className="eyebrow text-accent">The Garden Restaurant</p>
+          <h3 className="mt-4 font-heading text-3xl md:text-4xl font-medium text-primary leading-tight text-balance">
+            Local cuisine, picked from the garden.
+          </h3>
+          <p className="mt-6 font-body text-base text-foreground/80 leading-relaxed text-pretty">
+            From hearty Sri Lankan breakfasts to candlelit dinners, every meal draws on the freshest ingredients — many of them grown a few steps from the kitchen.
+          </p>
+
+          <div className="mt-12 pt-10 border-t border-border/60">
+            <p className="eyebrow">Amenities</p>
+            <div className="mt-6 grid grid-cols-2 gap-x-6 gap-y-4">
+              {amenities.map((a) => (
+                <div
+                  key={a.label}
+                  className="flex items-center gap-3 font-body text-sm text-foreground/80 py-1"
+                >
+                  <a.icon size={16} className="text-accent shrink-0" strokeWidth={1.6} />
+                  {a.label}
+                </div>
+              ))}
+            </div>
+          </div>
         </SectionReveal>
       </div>
     </div>

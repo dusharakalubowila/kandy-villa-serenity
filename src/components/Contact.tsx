@@ -1,6 +1,16 @@
 import { useState } from "react";
-import { Phone, Mail, MessageCircle } from "lucide-react";
+import { Phone, Mail, MapPin } from "lucide-react";
 import SectionReveal from "./SectionReveal";
+import SectionHeader from "./SectionHeader";
+
+const BOOKING_URL =
+  "https://www.booking.com/hotel/lk/kandy-villa-kandy4.en-gb.html?aid=311984&label=kandy-villa-kandy4-z9QQ0JaSfAkLlOWqMcf00QS782339795906%3Apl%3Ata%3Ap1%3Ap2%3Aac%3Aap%3Aneg%3Afi%3Atikwd-3652625671%3Alp9069783%3Ali%3Adec%3Adm%3Appccp%3DUmFuZG9tSVYkc2RlIyh9YbSsBl3MCvHsD8UKUHIRFxY&sid=1638d1b74a2054a9b635e375e5846c18&dest_id=-2222251&dest_type=city&dist=0&group_adults=1&group_children=0&hapos=1&hpos=1&no_rooms=1&req_adults=1&req_children=0&room1=A&sb_price_type=total&sr_order=popularity&srepoch=1774718625&srpvid=4c457a4ddbbd0b6d&type=total&ucfs=1&";
+
+const fields = [
+  { key: "name", label: "Full Name", type: "text" },
+  { key: "email", label: "Email Address", type: "email" },
+  { key: "dates", label: "Check-in / Check-out", type: "text" },
+] as const;
 
 const Contact = () => {
   const [form, setForm] = useState({ name: "", email: "", dates: "", message: "" });
@@ -12,49 +22,51 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" className="section-padding bg-secondary/30">
+    <section id="contact" className="section-padding bg-secondary/40">
       <div className="max-w-7xl mx-auto">
-        <SectionReveal>
-          <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl font-bold text-primary text-center text-balance">
-            Ready to Book?
-          </h2>
-        </SectionReveal>
+        <SectionHeader
+          eyebrow="Reservations"
+          title="Ready to Book?"
+          subtitle="Send a quick enquiry, or reserve directly on Booking.com — we reply within hours."
+        />
 
-        <div className="mt-14 grid lg:grid-cols-2 gap-12">
-          <SectionReveal>
-            <form onSubmit={handleSubmit} className="space-y-4">
-              {(["name", "email", "dates", "message"] as const).map((field) => (
-                <div key={field}>
-                  <label className="font-body text-sm font-medium text-foreground capitalize">{field === "dates" ? "Check-in / Check-out" : field}</label>
-                  {field === "message" ? (
-                    <textarea
-                      value={form[field]}
-                      onChange={(e) => setForm((f) => ({ ...f, [field]: e.target.value }))}
-                      rows={4}
-                      className="mt-1 w-full bg-card border border-input rounded-md px-4 py-2.5 font-body text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
-                    />
-                  ) : (
-                    <input
-                      type={field === "email" ? "email" : "text"}
-                      value={form[field]}
-                      onChange={(e) => setForm((f) => ({ ...f, [field]: e.target.value }))}
-                      className="mt-1 w-full bg-card border border-input rounded-md px-4 py-2.5 font-body text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
-                    />
-                  )}
+        <div className="mt-20 grid lg:grid-cols-12 gap-12 lg:gap-20">
+          <SectionReveal className="lg:col-span-7">
+            <form onSubmit={handleSubmit} className="space-y-7">
+              {fields.map((field) => (
+                <div key={field.key}>
+                  <label className="eyebrow block">{field.label}</label>
+                  <input
+                    type={field.type}
+                    value={form[field.key]}
+                    onChange={(e) => setForm((f) => ({ ...f, [field.key]: e.target.value }))}
+                    className="field-line mt-2"
+                  />
                 </div>
               ))}
-              <div className="flex flex-col sm:flex-row gap-3 pt-2">
+
+              <div>
+                <label className="eyebrow block">Message</label>
+                <textarea
+                  value={form.message}
+                  onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
+                  rows={3}
+                  className="field-line mt-2 resize-none"
+                />
+              </div>
+
+              <div className="flex flex-col sm:flex-row gap-4 pt-4">
                 <a
-                  href="https://www.booking.com/hotel/lk/kandy-villa-kandy4.en-gb.html?aid=311984&label=kandy-villa-kandy4-z9QQ0JaSfAkLlOWqMcf00QS782339795906%3Apl%3Ata%3Ap1%3Ap2%3Aac%3Aap%3Aneg%3Afi%3Atikwd-3652625671%3Alp9069783%3Ali%3Adec%3Adm%3Appccp%3DUmFuZG9tSVYkc2RlIyh9YbSsBl3MCvHsD8UKUHIRFxY&sid=1638d1b74a2054a9b635e375e5846c18&dest_id=-2222251&dest_type=city&dist=0&group_adults=1&group_children=0&hapos=1&hpos=1&no_rooms=1&req_adults=1&req_children=0&room1=A&sb_price_type=total&sr_order=popularity&srepoch=1774718625&srpvid=4c457a4ddbbd0b6d&type=total&ucfs=1&"
+                  href={BOOKING_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-1 text-center bg-accent text-accent-foreground py-3 rounded-md font-body font-bold gold-glow hover:brightness-110 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200"
+                  className="btn-primary flex-1"
                 >
                   Book on Booking.com
                 </a>
                 <button
                   type="submit"
-                  className="flex-1 bg-primary text-primary-foreground py-3 rounded-md font-body font-bold hover:brightness-110 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200"
+                  className="btn-outline flex-1 text-primary border-primary/40 hover:bg-primary/5"
                 >
                   WhatsApp Now
                 </button>
@@ -62,29 +74,57 @@ const Contact = () => {
             </form>
           </SectionReveal>
 
-          <SectionReveal>
-            <div className="space-y-6">
-              <div className="flex items-start gap-4">
-                <Phone size={20} className="text-accent shrink-0 mt-1" />
-                <div>
-                  <p className="font-body font-bold text-foreground">Phone</p>
-                  <a href="tel:+94740410957" className="font-body text-sm text-foreground/75 hover:text-accent transition-colors">+94 74 041 0957 (WhatsApp)</a>
-                  <br />
-                  <a href="tel:+94812226118" className="font-body text-sm text-foreground/75 hover:text-accent transition-colors">+94 81 222 6118</a>
-                </div>
+          <SectionReveal className="lg:col-span-5">
+            <div className="lg:pl-10 lg:border-l lg:border-border/60 space-y-8">
+              <div>
+                <p className="eyebrow">Get in Touch</p>
+                <h3 className="mt-3 font-heading text-2xl font-medium text-primary">
+                  We're here to help plan your stay.
+                </h3>
               </div>
-              <div className="flex items-start gap-4">
-                <Mail size={20} className="text-accent shrink-0 mt-1" />
-                <div>
-                  <p className="font-body font-bold text-foreground">Email</p>
-                  <a href="mailto:kandyvillainfo@gmail.com" className="font-body text-sm text-foreground/75 hover:text-accent transition-colors">kandyvillainfo@gmail.com</a>
+
+              <div className="space-y-6">
+                <div className="flex items-start gap-4">
+                  <Phone size={18} className="text-accent shrink-0 mt-1" strokeWidth={1.6} />
+                  <div className="space-y-1">
+                    <p className="eyebrow">Phone</p>
+                    <a
+                      href="tel:+94740410957"
+                      className="block font-body text-sm text-foreground/80 hover:text-accent transition-colors"
+                    >
+                      +94 74 041 0957 (WhatsApp)
+                    </a>
+                    <a
+                      href="tel:+94812226118"
+                      className="block font-body text-sm text-foreground/80 hover:text-accent transition-colors"
+                    >
+                      +94 81 222 6118
+                    </a>
+                  </div>
                 </div>
-              </div>
-              <div className="flex items-start gap-4">
-                <MessageCircle size={20} className="text-accent shrink-0 mt-1" />
-                <div>
-                  <p className="font-body font-bold text-foreground">Address</p>
-                  <p className="font-body text-sm text-foreground/75">343 George E. de Silva Mawatha, CP 20000, Kandy, Sri Lanka</p>
+
+                <div className="flex items-start gap-4">
+                  <Mail size={18} className="text-accent shrink-0 mt-1" strokeWidth={1.6} />
+                  <div className="space-y-1">
+                    <p className="eyebrow">Email</p>
+                    <a
+                      href="mailto:kandyvillainfo@gmail.com"
+                      className="font-body text-sm text-foreground/80 hover:text-accent transition-colors"
+                    >
+                      kandyvillainfo@gmail.com
+                    </a>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-4">
+                  <MapPin size={18} className="text-accent shrink-0 mt-1" strokeWidth={1.6} />
+                  <div className="space-y-1">
+                    <p className="eyebrow">Address</p>
+                    <p className="font-body text-sm text-foreground/80 leading-relaxed">
+                      343 George E. de Silva Mawatha,<br />
+                      CP 20000, Kandy, Sri Lanka
+                    </p>
+                  </div>
                 </div>
               </div>
             </div>

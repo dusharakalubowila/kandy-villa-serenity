@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { X } from "lucide-react";
+import { X, ChevronLeft, ChevronRight } from "lucide-react";
 import SectionReveal from "./SectionReveal";
+import SectionHeader from "./SectionHeader";
 
 import verandaImg from "@/assets/gallery-veranda.jpg";
 import chandelierImg from "@/assets/gallery-chandelier.jpg";
@@ -25,55 +26,83 @@ const images = [
 const Gallery = () => {
   const [active, setActive] = useState<number | null>(null);
 
-  return (
-    <section id="gallery" className="section-padding bg-secondary/30">
-      <div className="max-w-7xl mx-auto">
-        <SectionReveal>
-          <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl font-bold text-primary text-center text-balance">
-            A Glimpse of Kandy Villa
-          </h2>
-          <p className="text-center mt-3 font-body text-muted-foreground">
-            Every corner tells a story of heritage and comfort
-          </p>
-        </SectionReveal>
+  const close = () => setActive(null);
+  const prev = () =>
+    setActive((i) => (i === null ? null : (i - 1 + images.length) % images.length));
+  const next = () =>
+    setActive((i) => (i === null ? null : (i + 1) % images.length));
 
-        <SectionReveal className="mt-12 columns-2 md:columns-3 lg:columns-4 gap-3 space-y-3">
+  return (
+    <section id="gallery" className="section-padding bg-secondary/40">
+      <div className="max-w-7xl mx-auto">
+        <SectionHeader
+          eyebrow="Gallery"
+          title="A Glimpse of Kandy Villa"
+          subtitle="Every corner tells a story of heritage, craft, and quiet comfort."
+        />
+
+        <SectionReveal className="mt-16 columns-2 md:columns-3 lg:columns-4 gap-4 space-y-4">
           {images.map((img, i) => (
             <button
               key={i}
               onClick={() => setActive(i)}
-              className="block w-full overflow-hidden rounded-lg break-inside-avoid group focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="relative block w-full overflow-hidden rounded-md break-inside-avoid group focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               <img
                 src={img.src}
                 alt={img.alt}
                 loading="lazy"
-                className="w-full object-cover group-hover:scale-105 transition-transform duration-500 card-shadow"
+                className="w-full object-cover group-hover:scale-[1.04] transition-transform duration-700 ease-out"
               />
+              <span className="absolute inset-0 bg-gradient-to-t from-foreground/70 via-foreground/0 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-4">
+                <span className="font-body text-[0.7rem] uppercase tracking-[0.22em] text-background/95">
+                  {img.alt}
+                </span>
+              </span>
             </button>
           ))}
         </SectionReveal>
       </div>
 
-      {/* Lightbox */}
       {active !== null && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-sm p-4"
-          onClick={() => setActive(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-foreground/90 backdrop-blur-md p-6"
+          onClick={close}
         >
           <button
-            className="absolute top-4 right-4 text-white/80 hover:text-white"
+            className="absolute top-6 right-6 text-background/80 hover:text-background transition"
             aria-label="Close"
-            onClick={() => setActive(null)}
+            onClick={close}
           >
-            <X size={32} />
+            <X size={28} />
           </button>
-          <img
-            src={images[active].src}
-            alt={images[active].alt}
-            className="max-h-[90vh] max-w-full rounded-lg shadow-2xl"
+          <button
+            className="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 text-background/70 hover:text-background p-2 rounded-full border border-background/20 hover:border-background/60 transition"
+            aria-label="Previous"
+            onClick={(e) => { e.stopPropagation(); prev(); }}
+          >
+            <ChevronLeft size={24} />
+          </button>
+          <button
+            className="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 text-background/70 hover:text-background p-2 rounded-full border border-background/20 hover:border-background/60 transition"
+            aria-label="Next"
+            onClick={(e) => { e.stopPropagation(); next(); }}
+          >
+            <ChevronRight size={24} />
+          </button>
+          <figure
+            className="max-h-[88vh] max-w-5xl flex flex-col items-center"
             onClick={(e) => e.stopPropagation()}
-          />
+          >
+            <img
+              src={images[active].src}
+              alt={images[active].alt}
+              className="max-h-[80vh] max-w-full rounded-md shadow-2xl"
+            />
+            <figcaption className="mt-4 font-body text-[0.7rem] uppercase tracking-[0.22em] text-background/70">
+              {images[active].alt}
+            </figcaption>
+          </figure>
         </div>
       )}
     </section>

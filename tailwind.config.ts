@@ -14,8 +14,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        heading: ['"Cormorant Garamond"', 'serif'],
-        body: ['"Raleway"', 'sans-serif'],
+        heading: ['"Fraunces"', 'serif'],
+        body: ['"Manrope"', 'sans-serif'],
       },
       colors: {
         border: "hsl(var(--border))",

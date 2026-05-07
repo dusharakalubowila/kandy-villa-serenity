@@ -4,32 +4,32 @@
 
 @layer base {
   :root {
-    --background: 60 20% 99%;
-    --foreground: 132 18% 12%;
-    --card: 60 20% 99%;
-    --card-foreground: 132 18% 12%;
-    --popover: 60 20% 99%;
-    --popover-foreground: 132 18% 12%;
-    --primary: 120 61% 34%;
-    --primary-foreground: 60 20% 99%;
-    --secondary: 210 17% 91%;
-    --secondary-foreground: 132 18% 12%;
-    --muted: 220 13% 91%;
-    --muted-foreground: 220 9% 46%;
-    --accent: 43 72% 52%;
-    --accent-foreground: 132 18% 12%;
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 60 20% 99%;
-    --border: 120 61% 34% / 0.08;
-    --input: 220 13% 91%;
-    --ring: 43 72% 52%;
-    --radius: 0.75rem;
+    --background: 38 28% 97%;
+    --foreground: 155 15% 12%;
+    --card: 38 30% 99%;
+    --card-foreground: 155 15% 12%;
+    --popover: 38 30% 99%;
+    --popover-foreground: 155 15% 12%;
+    --primary: 155 30% 18%;
+    --primary-foreground: 38 30% 98%;
+    --secondary: 38 22% 93%;
+    --secondary-foreground: 155 15% 14%;
+    --muted: 38 18% 91%;
+    --muted-foreground: 155 8% 38%;
+    --accent: 36 42% 48%;
+    --accent-foreground: 38 30% 98%;
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 38 30% 98%;
+    --border: 155 15% 12% / 0.10;
+    --input: 38 18% 88%;
+    --ring: 36 42% 48%;
+    --radius: 0.5rem;
 
-    --shadow-subtle: 0 0 0 1px rgba(34,139,34,0.06), 0 1px 2px rgba(0,0,0,0.04);
-    --shadow-elevated: 0 0 0 1px rgba(34,139,34,0.08), 0 10px 15px -3px rgba(0,0,0,0.1);
-    --shadow-gold: 0 0 20px rgba(212,175,55,0.3);
-    --overlay: rgba(26, 36, 25, 0.5);
-    --easing: cubic-bezier(0.25, 0.1, 0.25, 1);
+    --shadow-subtle: 0 1px 2px rgba(31, 41, 36, 0.04), 0 0 0 1px rgba(31, 41, 36, 0.04);
+    --shadow-elevated: 0 10px 30px -12px rgba(31, 41, 36, 0.18), 0 0 0 1px rgba(31, 41, 36, 0.05);
+    --shadow-brass: 0 0 0 1px rgba(168, 130, 70, 0.35), 0 8px 22px -10px rgba(168, 130, 70, 0.45);
+    --overlay: rgba(20, 30, 24, 0.55);
+    --easing: cubic-bezier(0.22, 0.61, 0.36, 1);
 
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 240 5.3% 26.1%;
@@ -48,9 +48,15 @@
   }
   body {
     @apply bg-background text-foreground font-body antialiased;
+    font-feature-settings: "ss01", "kern";
   }
   h1, h2, h3, h4, h5, h6 {
     @apply font-heading;
+    letter-spacing: -0.005em;
+  }
+  ::selection {
+    background: hsl(var(--accent) / 0.25);
+    color: hsl(var(--foreground));
   }
 }
 
@@ -65,19 +71,97 @@
 
 @layer components {
   .section-padding {
-    @apply px-6 py-20 md:px-12 lg:px-24 lg:py-28;
+    @apply px-6 py-24 md:px-12 lg:px-24 lg:py-32;
   }
 
-  .gold-glow {
-    box-shadow: var(--shadow-gold);
+  .container-narrow {
+    @apply max-w-6xl mx-auto;
+  }
+
+  .eyebrow {
+    @apply font-body text-[0.7rem] uppercase font-semibold text-accent;
+    letter-spacing: 0.32em;
+  }
+
+  .ornament {
+    @apply mx-auto my-5 flex items-center justify-center gap-3 text-accent/60;
+  }
+  .ornament::before,
+  .ornament::after {
+    content: "";
+    width: 2.5rem;
+    height: 1px;
+    background: currentColor;
+  }
+  .ornament-dot {
+    width: 5px;
+    height: 5px;
+    transform: rotate(45deg);
+    background: hsl(var(--accent));
+  }
+
+  .card-frame {
+    @apply bg-card border border-border/60 rounded-md overflow-hidden transition-all duration-500;
+    box-shadow: var(--shadow-subtle);
+  }
+  .card-frame:hover {
+    box-shadow: var(--shadow-elevated);
+    border-color: hsl(var(--accent) / 0.35);
+  }
+
+  .brass-glow {
+    box-shadow: var(--shadow-brass);
   }
 
   .card-shadow {
     box-shadow: var(--shadow-subtle);
   }
-
   .card-shadow-hover {
     box-shadow: var(--shadow-elevated);
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 bg-accent text-accent-foreground px-7 py-3.5 rounded-sm font-body text-[0.78rem] font-semibold uppercase tracking-[0.18em] transition-all duration-300;
+  }
+  .btn-primary:hover {
+    @apply brightness-110;
+    box-shadow: var(--shadow-brass);
+  }
+  .btn-primary:active {
+    transform: translateY(1px);
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 border border-current px-7 py-3.5 rounded-sm font-body text-[0.78rem] font-semibold uppercase tracking-[0.18em] transition-all duration-300;
+  }
+  .btn-outline:hover {
+    background-color: color-mix(in srgb, currentColor 8%, transparent);
+  }
+
+  .field-line {
+    @apply w-full bg-transparent border-0 border-b border-border/70 px-0 py-3 font-body text-[0.95rem] text-foreground placeholder:text-muted-foreground/60 focus:outline-none focus:border-accent transition-colors;
+  }
+
+  .nav-link {
+    @apply relative font-body text-[0.88rem] font-semibold uppercase tracking-[0.16em] transition-colors duration-200;
+  }
+  .nav-link-on-hero {
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7), 0 0 4px rgba(0, 0, 0, 0.5);
+  }
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -6px;
+    height: 1px;
+    background: hsl(var(--accent));
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.3s var(--easing);
+  }
+  .nav-link:hover::after {
+    transform: scaleX(1);
   }
 
   @keyframes float {
@@ -88,6 +172,12 @@
   @keyframes pulse-ring {
     0% { transform: scale(0.8); opacity: 1; }
     100% { transform: scale(2); opacity: 0; }
+  }
+
+  @keyframes scroll-cue {
+    0%   { transform: translateY(0); opacity: 0.9; }
+    50%  { transform: translateY(8px); opacity: 0.4; }
+    100% { transform: translateY(0); opacity: 0.9; }
   }
 
   .animate-float {

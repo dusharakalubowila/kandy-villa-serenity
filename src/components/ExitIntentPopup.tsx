@@ -19,24 +19,36 @@ const ExitIntentPopup = () => {
   if (!show) return null;
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-[rgba(26,36,25,0.6)] backdrop-blur-sm px-4">
-      <div className="bg-card rounded-lg p-8 max-w-md w-full card-shadow relative">
-        <button onClick={() => setShow(false)} className="absolute top-3 right-3 text-muted-foreground hover:text-foreground" aria-label="Close">
-          <X size={20} />
+    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-foreground/70 backdrop-blur-sm px-4 animate-in fade-in duration-300">
+      <div className="bg-card border border-border/60 rounded-md p-10 max-w-md w-full relative card-shadow-hover">
+        <button
+          onClick={() => setShow(false)}
+          className="absolute top-4 right-4 text-muted-foreground hover:text-foreground transition-colors"
+          aria-label="Close"
+        >
+          <X size={18} />
         </button>
-        <h3 className="font-heading text-2xl font-bold text-primary text-center">
-          Wait! Get 20% Off
+
+        <p className="eyebrow text-center">Exclusive Offer</p>
+        <div className="ornament justify-center"><span className="ornament-dot" /></div>
+
+        <h3 className="font-heading text-3xl font-medium text-primary text-center leading-tight">
+          Wait — Save 20%
         </h3>
-        <p className="mt-3 font-body text-sm text-muted-foreground text-center">
-          Enter your email for an exclusive special deal on your Kandy Villa stay.
+        <p className="mt-4 font-body text-sm text-muted-foreground text-center leading-relaxed">
+          Leave your email and we'll send a personal deal for your Kandy Villa stay.
         </p>
+
         <form
           onSubmit={(e) => {
             e.preventDefault();
-            window.open(`https://wa.me/94740410957?text=Special%20deal%20request%20from%20${email}`, "_blank");
+            window.open(
+              `https://wa.me/94740410957?text=Special%20deal%20request%20from%20${email}`,
+              "_blank"
+            );
             setShow(false);
           }}
-          className="mt-6 flex gap-2"
+          className="mt-8 space-y-4"
         >
           <input
             type="email"
@@ -44,13 +56,10 @@ const ExitIntentPopup = () => {
             onChange={(e) => setEmail(e.target.value)}
             placeholder="your@email.com"
             required
-            className="flex-1 bg-background border border-input rounded-md px-4 py-2.5 font-body text-sm focus:outline-none focus:ring-2 focus:ring-ring"
+            className="field-line"
           />
-          <button
-            type="submit"
-            className="bg-accent text-accent-foreground px-5 py-2.5 rounded-md font-body font-bold text-sm gold-glow hover:brightness-110 transition-all"
-          >
-            Get Deal
+          <button type="submit" className="btn-primary w-full">
+            Get My Deal
           </button>
         </form>
       </div>
