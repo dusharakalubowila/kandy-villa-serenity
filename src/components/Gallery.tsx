@@ -127,20 +127,22 @@ const Gallery = () => {
         />
 
         {/* Category filter */}
-        <SectionReveal className="mt-10 flex flex-wrap items-center justify-center gap-2">
-          {CATS.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setFilter(cat)}
-              className={`font-body text-[0.72rem] uppercase tracking-[0.2em] px-4 py-2 rounded-sm border transition-all duration-200 ${
-                filter === cat
-                  ? "bg-accent text-accent-foreground border-accent"
-                  : "border-border/60 text-muted-foreground hover:border-accent hover:text-accent"
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
+        <SectionReveal className="mt-10">
+          <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none justify-start md:justify-center px-1">
+            {CATS.map((cat) => (
+              <button
+                key={cat}
+                onClick={() => setFilter(cat)}
+                className={`font-body text-[0.72rem] uppercase tracking-[0.2em] px-4 py-2 rounded-sm border transition-all duration-200 whitespace-nowrap flex-shrink-0 ${
+                  filter === cat
+                    ? "bg-accent text-accent-foreground border-accent"
+                    : "border-border/60 text-muted-foreground hover:border-accent hover:text-accent"
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
         </SectionReveal>
 
         <SectionReveal className="mt-10 columns-2 md:columns-3 lg:columns-4 gap-3 space-y-3">
