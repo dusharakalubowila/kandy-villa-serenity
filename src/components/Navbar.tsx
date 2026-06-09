@@ -116,7 +116,7 @@ const Navbar = () => {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3, ease: [0.22, 0.61, 0.36, 1] }}
-            className="md:hidden overflow-hidden bg-background/98 backdrop-blur-lg border-t border-border"
+            className="md:hidden overflow-hidden bg-background backdrop-blur-lg border-t border-border"
           >
             <div className="px-6 py-8 space-y-1">
               {navLinks.map((l, i) => (
