@@ -1,8 +1,15 @@
 import SectionReveal from "./SectionReveal";
 import SectionHeader from "./SectionHeader";
-import gardenImg from "@/assets/garden-view.jpg";
-import villaImg from "@/assets/about-villa.jpg";
-import verandaImg from "@/assets/about-veranda.jpg";
+import gardenImg from "@/assets/new-garden-path.jpg";
+import villaImg from "@/assets/new-villa-entrance.jpg";
+import verandaImg from "@/assets/new-colonial-lounge.jpg";
+
+const stats = [
+  { value: "4.8★", label: "Guest Rating", sub: "on Booking.com" },
+  { value: "5", label: "Boutique Rooms", sub: "each unique" },
+  { value: "10+", label: "Years Heritage", sub: "in Kandy" },
+  { value: "2 km", label: "City Centre", sub: "15 min walk" },
+];
 
 const About = () => (
   <section id="about" className="section-padding bg-background">
@@ -23,6 +30,16 @@ const About = () => (
           <p className="mt-5 font-body text-sm md:text-base text-muted-foreground leading-relaxed text-pretty">
             Comfortable rooms, thoughtful food, and a calm atmosphere — the cool hills of Kandy at their most welcoming.
           </p>
+
+          <div className="mt-10 grid grid-cols-2 gap-px bg-border/60 border border-border/60 rounded-md overflow-hidden">
+            {stats.map((s) => (
+              <div key={s.label} className="bg-background px-5 py-5">
+                <p className="font-heading text-3xl font-medium text-accent">{s.value}</p>
+                <p className="mt-1 font-body text-[0.82rem] font-semibold text-foreground">{s.label}</p>
+                <p className="font-body text-[0.7rem] text-muted-foreground">{s.sub}</p>
+              </div>
+            ))}
+          </div>
         </SectionReveal>
 
         <SectionReveal className="lg:col-span-7 grid grid-cols-6 gap-4">

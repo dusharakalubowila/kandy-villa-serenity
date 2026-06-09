@@ -1,13 +1,17 @@
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 import logo from "@/assets/KAndy villa Logo.jpeg";
 
 const navLinks = [
   { label: "Home", href: "#home" },
+  { label: "About", href: "#about" },
   { label: "Rooms", href: "#rooms" },
   { label: "Gallery", href: "#gallery" },
   { label: "Dining", href: "#dining" },
+  { label: "Experiences", href: "#experiences" },
   { label: "Location", href: "#location" },
+  { label: "Contact", href: "#contact" },
 ];
 
 const BOOKING_URL =
@@ -16,23 +20,45 @@ const BOOKING_URL =
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [active, setActive] = useState("home");
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener("scroll", onScroll);
+    const onScroll = () => setScrolled(window.scrollY > 60);
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    const sections = navLinks.map((l) => l.href.slice(1));
+    const observers = sections.map((id) => {
+      const el = document.getElementById(id);
+      if (!el) return null;
+      const obs = new IntersectionObserver(
+        ([entry]) => { if (entry.isIntersecting) setActive(id); },
+        { threshold: 0.35 }
+      );
+      obs.observe(el);
+      return obs;
+    });
+    return () => observers.forEach((o) => o?.disconnect());
+  }, []);
+
+  useEffect(() => {
+    if (open) document.body.style.overflow = "hidden";
+    else document.body.style.overflow = "";
+    return () => { document.body.style.overflow = ""; };
+  }, [open]);
+
   const linkColor = scrolled
     ? "text-foreground/80 hover:text-accent"
-    : "text-white hover:text-accent nav-link-on-hero";
+    : "text-white/90 hover:text-accent nav-link-on-hero";
 
   return (
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         scrolled
-          ? "bg-background/92 backdrop-blur-md border-b border-border/60"
-          : "bg-gradient-to-b from-black/55 via-black/25 to-transparent"
+          ? "bg-background/95 backdrop-blur-md border-b border-border/50 shadow-sm"
+          : "bg-gradient-to-b from-black/55 via-black/20 to-transparent"
       }`}
     >
       <div className="max-w-7xl mx-auto flex items-center justify-between px-6 py-3">
@@ -43,14 +69,22 @@ const Navbar = () => {
             className={`h-16 md:h-20 w-auto transition-all duration-500 ${
               scrolled
                 ? "[mix-blend-mode:multiply]"
-                : "[filter:invert(1)] [mix-blend-mode:screen]"
+                : "[filter:invert(1)_brightness(1.15)] [mix-blend-mode:screen]"
             }`}
           />
         </a>
 
-        <div className="hidden md:flex items-center gap-10">
+        <div className="hidden md:flex items-center gap-8">
           {navLinks.map((l) => (
-            <a key={l.href} href={l.href} className={`nav-link ${linkColor}`}>
+            <a
+              key={l.href}
+              href={l.href}
+              className={`nav-link ${linkColor} ${
+                active === l.href.slice(1)
+                  ? "after:!scale-x-100 text-accent"
+                  : ""
+              }`}
+            >
               {l.label}
             </a>
           ))}
@@ -66,35 +100,60 @@ const Navbar = () => {
 
         <button
           onClick={() => setOpen(!open)}
-          className={`md:hidden ${scrolled ? "text-foreground" : "text-white"}`}
+          className={`md:hidden p-1 transition-colors ${scrolled ? "text-foreground" : "text-white"}`}
           aria-label="Toggle menu"
+          aria-expanded={open}
         >
-          {open ? <X size={24} /> : <Menu size={24} />}
+          {open ? <X size={22} /> : <Menu size={22} />}
         </button>
       </div>
 
-      {open && (
-        <div className="md:hidden bg-background/98 backdrop-blur-lg border-t border-border px-6 py-8 space-y-5">
-          {navLinks.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              onClick={() => setOpen(false)}
-              className="block font-body text-sm uppercase tracking-[0.22em] text-foreground/80 py-1"
-            >
-              {l.label}
-            </a>
-          ))}
-          <a
-            href={BOOKING_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-primary w-full mt-2"
+      {/* Mobile menu */}
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.3, ease: [0.22, 0.61, 0.36, 1] }}
+            className="md:hidden overflow-hidden bg-background/98 backdrop-blur-lg border-t border-border"
           >
-            Reserve
-          </a>
-        </div>
-      )}
+            <div className="px-6 py-8 space-y-1">
+              {navLinks.map((l, i) => (
+                <motion.a
+                  key={l.href}
+                  href={l.href}
+                  initial={{ opacity: 0, x: -12 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: i * 0.05 }}
+                  onClick={() => setOpen(false)}
+                  className={`flex items-center justify-between font-body text-sm uppercase tracking-[0.22em] py-3.5 border-b border-border/40 transition-colors ${
+                    active === l.href.slice(1)
+                      ? "text-accent"
+                      : "text-foreground/75 hover:text-accent"
+                  }`}
+                >
+                  {l.label}
+                  {active === l.href.slice(1) && (
+                    <span className="w-1.5 h-1.5 rotate-45 bg-accent" />
+                  )}
+                </motion.a>
+              ))}
+              <div className="pt-6">
+                <a
+                  href={BOOKING_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setOpen(false)}
+                  className="btn-primary w-full justify-center"
+                >
+                  Reserve Now
+                </a>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </nav>
   );
 };

@@ -4,6 +4,7 @@ import About from "@/components/About";
 import Rooms from "@/components/Rooms";
 import Gallery from "@/components/Gallery";
 import Dining from "@/components/Dining";
+import Experiences from "@/components/Experiences";
 import Location from "@/components/Location";
 import Testimonials from "@/components/Testimonials";
 import Contact from "@/components/Contact";
@@ -19,6 +20,7 @@ const Index = () => (
     <Rooms />
     <Gallery />
     <Dining />
+    <Experiences />
     <Location />
     <Testimonials />
     <Contact />
