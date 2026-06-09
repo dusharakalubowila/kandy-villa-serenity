@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://www.kandyvilla.com/</loc>
+    <lastmod>2026-06-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://www.kandyvilla.com/og-image.jpg</image:loc>
+      <image:title>Kandy Villa — Luxury Boutique Villa in Kandy, Sri Lanka</image:title>
+      <image:caption>Kandy Villa exterior surrounded by lush tropical gardens</image:caption>
+      <image:geo_location>Kandy, Sri Lanka</image:geo_location>
+    </image:image>
+  </url>
+</urlset>
