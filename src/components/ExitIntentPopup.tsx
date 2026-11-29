@@ -14,24 +14,29 @@ const ExitIntentPopup = () => {
   useEffect(() => {
     if (sessionStorage.getItem(SHOWN_KEY)) return;
 
-    const markShown = () => {
-      setShow(true);
-      sessionStorage.setItem(SHOWN_KEY, "1");
-    };
-
     // Desktop: mouse leaves viewport top
     const onLeave = (e: MouseEvent) => {
       if (e.clientY < 10) markShown();
     };
 
     // Mobile/all: 45s time-based fallback
-    const timer = setTimeout(markShown, 45000);
+    const timer = setTimeout(() => markShown(), 45000);
 
-    document.addEventListener("mouseleave", onLeave);
-    return () => {
+    const cleanup = () => {
       document.removeEventListener("mouseleave", onLeave);
       clearTimeout(timer);
     };
+
+    // Show only once per session, then stop listening
+    function markShown() {
+      cleanup();
+      if (sessionStorage.getItem(SHOWN_KEY)) return;
+      sessionStorage.setItem(SHOWN_KEY, "1");
+      setShow(true);
+    }
+
+    document.addEventListener("mouseleave", onLeave);
+    return cleanup;
   }, []);
 
   const handleSubmit = (e: React.FormEvent) => {
